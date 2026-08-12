@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>RS Manutenção • Encarregado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 12px;
+        }
+        .app {
+            max-width: 480px;
+            width: 100%;
+            background: #f5f7fb;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 20, 50, 0.10);
+            overflow: hidden;
+            padding-bottom: 75px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0b2b4a 0%, #1a4a6b 100%);
+            color: white;
+            padding: 18px 20px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header .avatar {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fbbf24;
+        }
+        .header .info h1 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .header .info span {
+            font-size: 11px;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .header .info span i {
+            font-size: 7px;
+            color: #58d68d;
+        }
+        .header .clima {
+            margin-left: auto;
+            text-align: right;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.10);
+            padding: 6px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        .header .clima i {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .header .clima .temp {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* NAVEGAÇÃO INFERIOR */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            max-width: 480px;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 0 10px;
+            border-top: 1px solid #e8ecf2;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+            z-index: 25;
+            overflow-x: auto;
+        }
+        .bottom-nav button {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            font-size: 9px;
+            color: #7b8da3;
+            cursor: pointer;
+            padding: 2px 8px;
+            transition: 0.2s;
+            position: relative;
+            flex: 0 0 auto;
+            min-width: 44px;
+        }
+        .bottom-nav button i {
+            font-size: 18px;
+            transition: 0.2s;
+        }
+        .bottom-nav button.active {
+            color: #0b2b4a;
+        }
+        .bottom-nav button.active i {
+            transform: translateY(-2px);
+        }
+        .bottom-nav button .nav-badge {
+            position: absolute;
+            top: -4px;
+            right: 0;
+            background: #e74c3c;
+            color: white;
+            font-size: 8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .page {
+            display: none;
+            padding: 12px 14px 20px;
+            animation: fadeIn 0.25s ease;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0.3;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #edf2f9;
+            transition: 0.2s;
+        }
+        .card:active {
+            transform: scale(0.98);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+            gap: 8px;
+        }
+        .card-header .titulo {
+            font-weight: 600;
+            color: #0b2b4a;
+            font-size: 14px;
+            flex: 1;
+        }
+        .card-header .badge {
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-diurno {
+            background: #fef9e7;
+            color: #7d6608;
+        }
+        .badge-noturno {
+            background: #d6eaf8;
+            color: #1a5276;
+        }
+        .badge-urgente {
+            background: #fde8e8;
+            color: #a93226;
+        }
+        .badge-alta {
+            background: #fdebd0;
+            color: #a04000;
+        }
+        .badge-media {
+            background: #fef9e7;
+            color: #7d6608;
+        }
+        .badge-baixa {
+            background: #d5f5e3;
+            color: #1e8449;
+        }
+        .badge-pendente {
+            background: #fde8e8;
+            color: #a93226;
+        }
+        .badge-andamento {
+            background: #d6eaf8;
+            color: #1a5276;
+        }
+        .badge-concluido {
+            background: #d5f5e3;
+            color: #1e8449;
+        }
+        .badge-info {
+            background: #d6eaf8;
+            color: #1a5276;
+        }
+        .badge-estoque {
+            background: #e8daef;
+            color: #6c3483;
+        }
+        .card-desc {
+            font-size: 13px;
+            color: #2b3f57;
+            margin: 4px 0 8px;
+        }
+        .card-meta {
+            font-size: 11px;
+            color: #7b8da3;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card-meta i {
+            margin-right: 3px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-primary {
+            background: #0b2b4a;
+            color: white;
+        }
+        .btn-success {
+            background: #1f8b4c;
+            color: white;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #b4c6db;
+            color: #1f3a5c;
+        }
+        .btn-edit {
+            background: #f0c27a;
+            color: #3d2b0c;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-pdf {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 11px;
+        }
+        .btn-add {
+            background: #0b2b4a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-add i {
+            font-size: 14px;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #7b8da3;
+            padding: 30px 10px;
+        }
+        .empty-state i {
+            font-size: 40px;
+            color: #dce3ed;
+            margin-bottom: 10px;
+        }
+
+        /* FORMULÁRIOS */
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            font-weight: 500;
+            font-size: 13px;
+            color: #1f3a5c;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .form-group label .required {
+            color: #e74c3c;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d4dfeb;
+            border-radius: 12px;
+            font-size: 14px;
+            background: white;
+            transition: 0.15s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #0b2b4a;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(11, 43, 74, 0.08);
+        }
+        .form-group textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        .form-group .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .form-card {
+            background: #f0f5fe;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .form-card .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FOTOS */
+        .foto-upload-area {
+            border: 2px dashed #c6d5e8;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            color: #3d5a78;
+            background: #fafdff;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 8px;
+        }
+        .foto-upload-area i {
+            font-size: 22px;
+            color: #2f6b9e;
+            margin-bottom: 4px;
+        }
+        .foto-upload-area p {
+            font-size: 12px;
+        }
+        .foto-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .foto-preview .foto-item {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+        .foto-preview .foto-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #dce3ed;
+        }
+        .foto-preview .foto-item .remove-foto {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .foto-mini {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 6px 0;
+        }
+        .foto-mini img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #dce3ed;
+            cursor: pointer;
+        }
+
+        /* ALERTA CLIMA */
+        .alerta-clima {
+            background: #fde8e8;
+            border-left: 4px solid #e74c3c;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: none;
+            animation: pulse 1.5s infinite;
+        }
+        .alerta-clima.ativo {
+            display: block;
+        }
+        .alerta-clima i {
+            color: #e74c3c;
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        .alerta-clima .titulo {
+            font-weight: 600;
+            color: #a93226;
+            font-size: 14px;
+        }
+        .alerta-clima .desc {
+            font-size: 13px;
+            color: #6b2d2d;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.85;
+            }
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            max-width: 440px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px 20px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #5d6f85;
+            cursor: pointer;
+        }
+        .modal-content h2 {
+            color: #0b2b4a;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .section-title h3 {
+            font-size: 16px;
+            color: #0b2b4a;
+        }
+        .section-title .count {
+            background: #eef2f7;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #3d4e66;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2f7;
+            padding: 1px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            color: #3d4e66;
+            margin: 2px 3px 2px 0;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 480px) {
+            .bottom-nav button {
+                min-width: 38px;
+                font-size: 8px;
+            }
+            .bottom-nav button i {
+                font-size: 16px;
+            }
+            .header .clima {
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+            .header .clima .temp {
+                font-size: 12px;
+            }
+            .form-group .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PDF PREVIEW */
+        .pdf-preview {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            background: white;
+        }
+        .pdf-preview h2 {
+            color: #0b2b4a;
+            border-bottom: 2px solid #0b2b4a;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .pdf-preview .pdf-item {
+            margin-bottom: 6px;
+            padding: 4px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .pdf-preview .pdf-item strong {
+            color: #0b2b4a;
+        }
+        .pdf-preview .pdf-fotos {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .pdf-preview .pdf-fotos img {
+            max-width: 80px;
+            max-height: 80px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="avatar"><i class="fas fa-user-cog"></i></div>
+            <div class="info">
+                <h1>RS Manutenção</h1>
+                <span><i class="fas fa-circle"></i> Encarregado • Online</span>
+            </div>
+            <div class="clima" id="climaBtn" title="Ver previsão do tempo">
+                <i class="fas fa-cloud-sun" id="climaIcone"></i>
+                <span class="temp" id="climaTemp">--°C</span>
+            </div>
+        </div>
+
+        <!-- ALERTA CLIMA -->
+        <div id="alertaClima" class="alerta-clima">
+            <div>
+                <i class="fas fa-exclamation-triangle"></i>
+                <span class="titulo" id="alertaTitulo">⚠️ Alerta Climático!</span>
+                <div class="desc" id="alertaDesc">Previsão de chuva forte nas próximas horas. Tome precauções.</div>
+            </div>
+        </div>
+
+        <!-- PÁGINAS -->
+        <!-- 1. DASHBOARD -->
+        <div class="page active" id="page-dashboard">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+                <div class="card" style="text-align:center;padding:12px;">
+                    <div style="font-size:24px;font-weight:700;color:#0b2b4a;" id="dashPonto">0</div>
+                    <div style="font-size:11px;color:#7b8da3;">Hoje (Ponto)</div>
+                </div>
+                <div class="card" style="text-align:center;padding:12px;">
+                    <div style="font-size:24px;font-weight:700;color:#0b2b4a;" id="dashMateriais">0</div>
+                    <div style="font-size:11px;color:#7b8da3;">Materiais</div>
+                </div>
+                <div class="card" style="text-align:center;padding:12px;">
+                    <div style="font-size:24px;font-weight:700;color:#0b2b4a;" id="dashPendencias">0</div>
+                    <div style="font-size:11px;color:#7b8da3;">Pendências</div>
+                </div>
+                <div class="card" style="text-align:center;padding:12px;">
+                    <div style="font-size:24px;font-weight:700;color:#0b2b4a;" id="dashArquivos">0</div>
+                    <div style="font-size:11px;color:#7b8da3;">Arquivos</div>
+                </div>
+            </div>
+
+            <div class="card" style="background:linear-gradient(135deg,#0b2b4a,#1a4a6b);color:white;border:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <div style="font-size:13px;opacity:0.8;">Previsão para hoje</div>
+                        <div style="font-size:22px;font-weight:700;" id="dashClimaTemp">--°C</div>
+                        <div style="font-size:13px;opacity:0.9;" id="dashClimaDesc">Carregando...</div>
+                    </div>
+                    <i class="fas fa-cloud-sun" style="font-size:48px;opacity:0.8;"></i>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h3><i class="fas fa-clock"></i> Últimas atividades</h3>
+            </div>
+            <div id="dashAtividades">
+                <div class="empty-state"><i class="fas fa-inbox"></i><p>Nenhuma atividade recente</p></div>
+            </div>
+        </div>
+
+        <!-- 2. PONTO -->
+        <div class="page" id="page-ponto">
+            <div class="section-title">
+                <h3><i class="fas fa-clock"></i> Ponto dos Funcionários</h3>
+                <button class="btn-add" id="btnNovoPonto"><i class="fas fa-plus"></i> Novo</button>
+            </div>
+            <div id="listaPonto"></div>
+            <div id="formPonto" style="display:none;" class="form-card">
+                <div class="form-group">
+                    <label>Funcionário <span class="required">*</span></label>
+                    <input type="text" id="pontoNome" placeholder="Nome do funcionário">
+                </div>
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="pontoData">
+                </div>
+                <div class="form-group row">
+                    <div>
+                        <label>Entrada</label>
+                        <input type="time" id="pontoEntrada">
+                    </div>
+                    <div>
+                        <label>Saída</label>
+                        <input type="time" id="pontoSaida">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="pontoObs" rows="2" placeholder="Observações..."></textarea>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-success" id="salvarPonto"><i class="fas fa-save"></i> Salvar</button>
+                    <button class="btn btn-outline" id="cancelarPonto">Cancelar</button>
+                </div>
+                <input type="hidden" id="editPontoId">
+            </div>
+        </div>
+
+        <!-- 3. MATERIAIS -->
+        <div class="page" id="page-materiais">
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="tabLevantamento" style="flex:1;">📤 Levantamento</button>
+                <button class="btn btn-outline" id="tabEstoque" style="flex:1;">📦 Estoque</button>
+            </div>
+            <div id="subLevantamento">
+                <div class="section-title">
+                    <h3><i class="fas fa-upload"></i> Materiais para Supervisor</h3>
+                    <button class="btn-add" id="btnNovoMaterial"><i class="fas fa-plus"></i> Novo</button>
+                </div>
+                <div id="listaMateriais"></div>
+                <div id="formMaterial" style="display:none;" class="form-card">
+                    <div class="form-group">
+                        <label>Material <span class="required">*</span></label>
+                        <input type="text" id="matNome" placeholder="Ex: Parafuso M8x40">
+                    </div>
+                    <div class="form-group row">
+                        <div>
+                            <label>Quantidade</label>
+                            <input type="number" id="matQuantidade" placeholder="0">
+                        </div>
+                        <div>
+                            <label>Unidade</label>
+                            <select id="matUnidade">
+                                <option value="un">Unidade</option>
+                                <option value="kg">Kg</option>
+                                <option value="l">Litro</option>
+                                <option value="m">Metro</option>
+                                <option value="cx">Caixa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridade</label>
+                        <select id="matPrioridade">
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Local / Observação</label>
+                        <textarea id="matObs" rows="2" placeholder="Onde será usado, observações..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Destino</label>
+                        <select id="matDestino">
+                            <option value="supervisor">Enviar para Supervisor (Pedido)</option>
+                            <option value="estoque">Adicionar ao Estoque</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fotos</label>
+                        <div class="foto-upload-area" id="uploadMaterial">
+                            <i class="fas fa-camera"></i>
+                            <p>Toque para adicionar fotos (até 5)</p>
+                            <input type="file" id="fotoInputMaterial" accept="image/*" multiple style="display:none;">
+                        </div>
+                        <div class="foto-preview" id="fotoPreviewMaterial"></div>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-success" id="salvarMaterial"><i class="fas fa-save"></i> Salvar</button>
+                        <button class="btn btn-outline" id="cancelarMaterial">Cancelar</button>
+                    </div>
+                    <input type="hidden" id="editMaterialId">
+                </div>
+            </div>
+            <div id="subEstoque" style="display:none;">
+                <div class="section-title">
+                    <h3><i class="fas fa-boxes"></i> Estoque</h3>
+                </div>
+                <div id="listaEstoque"></div>
+            </div>
+        </div>
+
+        <!-- 4. PENDÊNCIAS -->
+        <div class="page" id="page-pendencias">
+            <div class="section-title">
+                <h3><i class="fas fa-flag"></i> Pendências</h3>
+                <button class="btn-add" id="btnNovaPendencia"><i class="fas fa-plus"></i> Nova</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <button class="btn btn-primary" id="filtroPendTodos" style="flex:1;font-size:11px;">Todos</button>
+                <button class="btn btn-outline" id="filtroPendDiurno" style="flex:1;font-size:11px;">🌞 Dia</button>
+                <button class="btn btn-outline" id="filtroPendNoturno" style="flex:1;font-size:11px;">🌙 Noite</button>
+            </div>
+            <div id="listaPendencias"></div>
+            <div id="formPendencia" style="display:none;" class="form-card">
+                <div class="form-group">
+                    <label>Título <span class="required">*</span></label>
+                    <input type="text" id="pendTitulo" placeholder="Ex: Verificar bomba d'água">
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="pendDesc" rows="2" placeholder="O que precisa ser feito..."></textarea>
+                </div>
+                <div class="form-group row">
+                    <div>
+                        <label>Turno</label>
+                        <select id="pendTurno">
+                            <option value="diurno">🌞 Diurno</option>
+                            <option value="noturno">🌙 Noturno</option>
+                            <option value="ambos">Ambos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Prioridade</label>
+                        <select id="pendPrioridade">
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Responsável</label>
+                    <input type="text" id="pendResponsavel" placeholder="Nome do responsável">
+                </div>
+                <div class="form-group">
+                    <label>Fotos</label>
+                    <div class="foto-upload-area" id="uploadPendencia">
+                        <i class="fas fa-camera"></i>
+                        <p>Toque para adicionar fotos (até 5)</p>
+                        <input type="file" id="fotoInputPendencia" accept="image/*" multiple style="display:none;">
+                    </div>
+                    <div class="foto-preview" id="fotoPreviewPendencia"></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-success" id="salvarPendencia"><i class="fas fa-save"></i> Salvar</button>
+                    <button class="btn btn-outline" id="cancelarPendencia">Cancelar</button>
+                </div>
+                <input type="hidden" id="editPendenciaId">
+            </div>
+        </div>
+
+        <!-- 5. ARQUIVOS -->
+        <div class="page" id="page-arquivos">
+            <div class="section-title">
+                <h3><i class="fas fa-archive"></i> Arquivos</h3>
+                <button class="btn-add" id="btnNovoArquivo"><i class="fas fa-plus"></i> Novo</button>
+            </div>
+            <div id="listaArquivos"></div>
+            <div id="formArquivo" style="display:none;" class="form-card">
+                <div class="form-group">
+                    <label>Título <span class="required">*</span></label>
+                    <input type="text" id="arqTitulo" placeholder="Ex: Reunião 28/07">
+                </div>
+                <div class="form-group">
+                    <label>Informação <span class="required">*</span></label>
+                    <textarea id="arqConteudo" rows="3" placeholder="Informação arquivada..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Fonte</label>
+                    <input type="text" id="arqFonte" placeholder="Supervisor, Coordenador, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Fotos</label>
+                    <div class="foto-upload-area" id="uploadArquivo">
+                        <i class="fas fa-camera"></i>
+                        <p>Toque para adicionar fotos (até 5)</p>
+                        <input type="file" id="fotoInputArquivo" accept="image/*" multiple style="display:none;">
+                    </div>
+                    <div class="foto-preview" id="fotoPreviewArquivo"></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-success" id="salvarArquivo"><i class="fas fa-save"></i> Salvar</button>
+                    <button class="btn btn-outline" id="cancelarArquivo">Cancelar</button>
+                </div>
+                <input type="hidden" id="editArquivoId">
+            </div>
+        </div>
+
+        <!-- 6. ANOTAÇÕES -->
+        <div class="page" id="page-anotacoes">
+            <div class="section-title">
+                <h3><i class="fas fa-sticky-note"></i> Anotações</h3>
+                <button class="btn-add" id="btnNovaAnotacao"><i class="fas fa-plus"></i> Nova</button>
+            </div>
+            <div id="listaAnotacoes"></div>
+            <div id="formAnotacao" style="display:none;" class="form-card">
+                <div class="form-group">
+                    <label>Título <span class="required">*</span></label>
+                    <input type="text" id="anoTitulo" placeholder="Título da anotação">
+                </div>
+                <div class="form-group">
+                    <label>Conteúdo <span class="required">*</span></label>
+                    <textarea id="anoConteudo" rows="3" placeholder="O que você precisa registrar..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Fotos</label>
+                    <div class="foto-upload-area" id="uploadAnotacao">
+                        <i class="fas fa-camera"></i>
+                        <p>Toque para adicionar fotos (até 5)</p>
+                        <input type="file" id="fotoInputAnotacao" accept="image/*" multiple style="display:none;">
+                    </div>
+                    <div class="foto-preview" id="fotoPreviewAnotacao"></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-success" id="salvarAnotacao"><i class="fas fa-save"></i> Salvar</button>
+                    <button class="btn btn-outline" id="cancelarAnotacao">Cancelar</button>
+                </div>
+                <input type="hidden" id="editAnotacaoId">
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <div class="bottom-nav">
+            <button class="active" data-page="page-dashboard"><i class="fas fa-home"></i> Início</button>
+            <button data-page="page-ponto"><i class="fas fa-clock"></i> Ponto</button>
+            <button data-page="page-materiais"><i class="fas fa-box"></i> Materiais</button>
+            <button data-page="page-pendencias"><i class="fas fa-flag"></i> Pendências</button>
+            <button data-page="page-arquivos"><i class="fas fa-archive"></i> Arquivos</button>
+            <button data-page="page-anotacoes"><i class="fas fa-sticky-note"></i> Anotações</button>
+        </div>
+
+        <!-- BOTÃO WHATSAPP FLUTUANTE -->
+        <button style="position:fixed;bottom:80px;right:20px;background:#25D366;color:white;width:50px;height:50px;border-radius:50%;border:none;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,0.4);cursor:pointer;z-index:20;" id="whatsappFloat">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <script>
+        (function() {
+            // ===================== DADOS =====================
+            let ponto = [];
+            let materiais = [];
+            let estoque = [];
+            let pendencias = [];
+            let arquivos = [];
+            let anotacoes = [];
+            let filtroPendencia = 'todos';
+
+            // Fotos temporárias para cada formulário
+            let fotosMaterial = [];
+            let fotosPendencia = [];
+            let fotosArquivo = [];
+            let fotosAnotacao = [];
+
+            function gerarId() { return Date.now() + Math.random().toString(36).substring(2, 8); }
+
+            function hoje() { return new Date().toISOString().split('T')[0]; }
+
+            // ===================== DADOS INICIAIS =====================
+            function initData() {
+                ponto = [
+                    { id: 'p1', nome: 'João Silva', data: hoje(), entrada: '08:00', saida: '17:00', obs: 'Ponto normal' },
+                    { id: 'p2', nome: 'Maria Santos', data: hoje(), entrada: '07:50', saida: '16:50', obs: '' }
+                ];
+
+                materiais = [
+                    { id: 'm1', nome: 'Parafuso M8x40', quantidade: 50, unidade: 'un', prioridade: 'alta',
+                        obs: 'Para a prensa', destino: 'supervisor', status: 'pendente', fotos: [],
+                        data: new Date().toISOString() }
+                ];
+
+                estoque = [
+                    { id: 'e1', nome: 'Lubrificante', quantidade: 5, unidade: 'l', obs: 'Em uso' }
+                ];
+
+                pendencias = [
+                    { id: 'pd1', titulo: 'Verificar bomba d\'água', desc: 'Ruído anormal na bomba do setor B',
+                        turno: 'diurno', prioridade: 'alta', responsavel: 'João', status: 'pendente', fotos: [],
+                        data: new Date().toISOString() }
+                ];
+
+                arquivos = [
+                    { id: 'a1', titulo: 'Reunião 25/07', conteudo: 'Supervisor informou sobre nova planilha.',
+                        fonte: 'Supervisor', fotos: [], data: new Date().toISOString() }
+                ];
+
+                anotacoes = [
+                    { id: 'n1', titulo: 'Ideia para melhoria', conteudo: 'Implementar checklist semanal.',
+                        fotos: [], data: new Date().toISOString() }
+                ];
+            }
+            initData();
+
+            // ===================== CLIMA =====================
+            function atualizarClima() {
+                const condicoes = [
+                    { icone: 'fa-sun', temp: 32, desc: 'Ensolarado', alerta: false },
+                    { icone: 'fa-cloud-sun', temp: 28, desc: 'Parcialmente nublado', alerta: false },
+                    { icone: 'fa-cloud-rain', temp: 22, desc: 'Chuva leve', alerta: true,
+                    alertaMsg: '🌧️ Chuva prevista para as próximas horas.' },
+                    { icone: 'fa-cloud-showers-heavy', temp: 18, desc: 'Chuva forte', alerta: true,
+                        alertaMsg: '⚠️ ALERTA: Chuva forte com ventos. Atenção redobrada!' },
+                    { icone: 'fa-wind', temp: 25, desc: 'Ventos fortes', alerta: true,
+                        alertaMsg: '💨 Ventos fortes previstos. Proteja estruturas.' }
+                ];
+                const idx = Math.floor(Math.random() * condicoes.length);
+                const clima = condicoes[idx];
+                document.getElementById('climaIcone').className = 'fas ' + clima.icone;
+                document.getElementById('climaTemp').textContent = clima.temp + '°C';
+                document.getElementById('dashClimaTemp').textContent = clima.temp + '°C';
+                document.getElementById('dashClimaDesc').textContent = clima.desc;
+                const alertaDiv = document.getElementById('alertaClima');
+                if (clima.alerta) {
+                    alertaDiv.classList.add('ativo');
+                    document.getElementById('alertaTitulo').textContent = '⚠️ Alerta Climático!';
+                    document.getElementById('alertaDesc').textContent = clima.alertaMsg;
+                } else {
+                    alertaDiv.classList.remove('ativo');
+                }
+            }
+
+            // ===================== FUNÇÕES DE FOTO =====================
+            function setupFotoUpload(uploadId, inputId, previewId, fotosArray) {
+                const upload = document.getElementById(uploadId);
+                const input = document.getElementById(inputId);
+                const preview = document.getElementById(previewId);
+
+                upload.addEventListener('click', function() { input.click(); });
+                input.addEventListener('change', function(e) {
+                    const files = this.files;
+                    if (fotosArray.length + files.length > 5) { alert('Máximo 5 fotos.');
+                        this.value = ''; return; }
+                    for (let i = 0; i < files.length; i++) {
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            fotosArray.push(ev.target.result);
+                            renderFotosPreview(previewId, fotosArray);
+                        };
+                        reader.readAsDataURL(files[i]);
+                    }
+                    this.value = '';
+                });
+            }
+
+            function renderFotosPreview(previewId, fotosArray) {
+                const preview = document.getElementById(previewId);
+                preview.innerHTML = '';
+                fotosArray.forEach((f, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'foto-item';
+                    div.innerHTML = `
+                        <img src="${f}" alt="foto">
+                        <button class="remove-foto" data-idx="${idx}">×</button>
+                    `;
+                    preview.appendChild(div);
+                });
+                preview.querySelectorAll('.remove-foto').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.idx);
+                        fotosArray.splice(idx, 1);
+                        renderFotosPreview(previewId, fotosArray);
+                    });
+                });
+            }
+
+            function renderFotosMini(containerId, fotos) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                if (!fotos || fotos.length === 0) { container.innerHTML = ''; return; }
+                container.innerHTML = fotos.map(f => `<img src="${f}" alt="foto">`).join('');
+            }
+
+            // ===================== RENDER =====================
+            function render() {
+                renderPonto();
+                renderMateriais();
+                renderEstoque();
+                renderPendencias();
+                renderArquivos();
+                renderAnotacoes();
+                renderDashboard();
+                renderAtividades();
+            }
+
+            // --- PONTO ---
+            function renderPonto() {
+                const container = document.getElementById('listaPonto');
+                if (ponto.length === 0) {
+                    container.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-clock"></i><p>Nenhum ponto registrado</p></div>`;
+                    return;
+                }
+                let html = '';
+                ponto.forEach((p, idx) => {
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="titulo">${p.nome}</span>
+                                <span class="badge badge-info">${p.data}</span>
+                            </div>
+                            <div class="card-desc">Entrada: <strong>${p.entrada}</strong> | Saída: <strong>${p.saida}</strong></div>
+                            ${p.obs ? `<div style="font-size:12px;color:#7b8da3;">📝 ${p.obs}</div>` : ''}
+                            <div class="btn-group">
+                                <button class="btn btn-edit btn-sm editarPonto" data-idx="${idx}"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm removerPonto" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                document.querySelectorAll('.removerPonto').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.idx);
+                        if (confirm('Remover?')) { ponto.splice(idx, 1);
+                            render(); }
+                    });
+                });
+                document.querySelectorAll('.editarPonto').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const p = ponto[parseInt(this.dataset.idx)];
+                        if (!p) return;
+                        document.getElementById('formPonto').style.display = 'block';
+                        document.getElementById('pontoNome').value = p.nome;
+                        document.getElementById('pontoData').value = p.data;
+                        document.getElementById('pontoEntrada').value = p.entrada;
+                        document.getElementById('pontoSaida').value = p.saida;
+                        document.getElementById('pontoObs').value = p.obs || '';
+                        document.getElementById('editPontoId').value = p.id;
+                        document.getElementById('btnNovoPonto').style.display = 'none';
+                    });
+                });
+            }
+
+            // --- MATERIAIS ---
+            function renderMateriais() {
+                const container = document.getElementById('listaMateriais');
+                const items = materiais.filter(m => m.destino === 'supervisor' || m.destino === 'ambos');
+                if (items.length === 0) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-upload"></i><p>Nenhum material levantado</p></div>`;
+                    return;
+                }
+                let html = '';
+                items.forEach((m, idx) => {
+                    const realIdx = materiais.indexOf(m);
+                    const prioridadeClass = { baixa: 'badge-baixa', media: 'badge-media', alta: 'badge-alta',
+                        urgente: 'badge-urgente' } [m.prioridade] || 'badge-media';
+                    const prioridadeLabel = { baixa: 'Baixa', media: 'Média', alta: 'Alta', urgente: 'Urgente' } [m
+                        .prioridade] || 'Média';
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="titulo">${m.nome}</span>
+                                <span class="badge ${prioridadeClass}">${prioridadeLabel}</span>
+                            </div>
+                            <div class="card-desc"><strong>${m.quantidade}</strong> ${m.unidade}</div>
+                            ${m.obs ? `<div style="font-size:12px;color:#7b8da3;">📝 ${m.obs}</div>` : ''}
+                            ${m.fotos && m.fotos.length ? `<div class="foto-mini">${m.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                            <div class="card-meta">
+                                <span>${m.status === 'pendente' ? '⏳ Pendente' : '✅ Enviado'}</span>
+                                <span><i class="far fa-calendar-alt"></i> ${new Date(m.data).toLocaleDateString()}</span>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-whatsapp btn-sm whatsappMaterial" data-idx="${realIdx}"><i class="fab fa-whatsapp"></i></button>
+                                <button class="btn btn-pdf btn-sm pdfMaterial" data-idx="${realIdx}"><i class="fas fa-file-pdf"></i></button>
+                                <button class="btn btn-edit btn-sm editarMaterial" data-idx="${realIdx}"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm removerMaterial" data-idx="${realIdx}"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                adicionarEventosBotoes('Material');
+            }
+
+            // --- ESTOQUE ---
+            function renderEstoque() {
+                const container = document.getElementById('listaEstoque');
+                const itensEstoque = [...estoque];
+                const matEstoque = materiais.filter(m => m.destino === 'estoque');
+                const todos = [...itensEstoque, ...matEstoque.map(m => ({ id: m.id, nome: m.nome, quantidade: m
+                            .quantidade, unidade: m.unidade, obs: m.obs || '', origem: 'material' }))];
+                if (todos.length === 0) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-boxes"></i><p>Estoque vazio</p></div>`;
+                    return;
+                }
+                let html = '';
+                todos.forEach((item) => {
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="titulo">${item.nome}</span>
+                                <span class="badge badge-estoque">${item.origem === 'material' ? '📤 Novo' : '📦 Estoque'}</span>
+                            </div>
+                            <div class="card-desc"><strong>${item.quantidade}</strong> ${item.unidade}</div>
+                            ${item.obs ? `<div style="font-size:12px;color:#7b8da3;">📝 ${item.obs}</div>` : ''}
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            // --- PENDÊNCIAS ---
+            function renderPendencias() {
+                const container = document.getElementById('listaPendencias');
+                let filtradas = pendencias;
+                if (filtroPendencia === 'diurno') filtradas = pendencias.filter(p => p.turno === 'diurno' || p.turno ===
+                    'ambos');
+                else if (filtroPendencia === 'noturno') filtradas = pendencias.filter(p => p.turno === 'noturno' || p
+                    .turno === 'ambos');
+                if (filtradas.length === 0) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-flag"></i><p>Nenhuma pendência</p></div>`;
+                    return;
+                }
+                let html = '';
+                filtradas.forEach((p, idx) => {
+                    const realIdx = pendencias.indexOf(p);
+                    const turnoLabel = { diurno: '🌞 Diurno', noturno: '🌙 Noturno', ambos: '🔁 Ambos' } [p.turno] ||
+                        'Diurno';
+                    const turnoClass = { diurno: 'badge-diurno', noturno: 'badge-noturno', ambos: 'badge-info' } [p
+                        .turno] || 'badge-diurno';
+                    const prioridadeClass = { baixa: 'badge-baixa', media: 'badge-media', alta: 'badge-alta',
+                        urgente: 'badge-urgente' } [p.prioridade] || 'badge-media';
+                    const prioridadeLabel = { baixa: 'Baixa', media: 'Média', alta: 'Alta', urgente: 'Urgente' } [p
+                        .prioridade] || 'Média';
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="titulo">${p.titulo}</span>
+                                <span class="badge ${turnoClass}">${turnoLabel}</span>
+                            </div>
+                            <div class="card-desc">${p.desc || '—'}</div>
+                            ${p.fotos && p.fotos.length ? `<div class="foto-mini">${p.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                            <div class="card-meta">
+                                <span class="badge ${prioridadeClass}" style="font-size:10px;">${prioridadeLabel}</span>
+                                <span><i class="fas fa-user"></i> ${p.responsavel || '—'}</span>
+                                <span><i class="far fa-calendar-alt"></i> ${new Date(p.data).toLocaleDateString()}</span>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-whatsapp btn-sm whatsappPendencia" data-idx="${realIdx}"><i class="fab fa-whatsapp"></i></button>
+                                <button class="btn btn-pdf btn-sm pdfPendencia" data-idx="${realIdx}"><i class="fas fa-file-pdf"></i></button>
+                                <button class="btn btn-edit btn-sm editarPend" data-idx="${realIdx}"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm removerPend" data-idx="${realIdx}"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                adicionarEventosBotoes('Pendencia');
+            }
+
+            // --- ARQUIVOS ---
+            function renderArquivos() {
+                const container = document.getElementById('listaArquivos');
+                if (arquivos.length === 0) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-archive"></i><p>Nenhum arquivo</p></div>`;
+                    return;
+                }
+                let html = '';
+                arquivos.forEach((a, idx) => {
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="titulo">${a.titulo}</span>
+                                <span class="badge badge-info">${a.fonte || '—'}</span>
+                            </div>
+                            <div class="card-desc">${a.conteudo}</div>
+                            ${a.fotos && a.fotos.length ? `<div class="foto-mini">${a.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                            <div class="card-meta"><i class="far fa-calendar-alt"></i> ${new Date(a.data).toLocaleDateString()}</div>
+                            <div class="btn-group">
+                                <button class="btn btn-whatsapp btn-sm whatsappArquivo" data-idx="${idx}"><i class="fab fa-whatsapp"></i></button>
+                                <button class="btn btn-pdf btn-sm pdfArquivo" data-idx="${idx}"><i class="fas fa-file-pdf"></i></button>
+                                <button class="btn btn-edit btn-sm editarArquivo" data-idx="${idx}"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm removerArquivo" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                adicionarEventosBotoes('Arquivo');
+            }
+
+            // --- ANOTAÇÕES ---
+            function renderAnotacoes() {
+                const container = document.getElementById('listaAnotacoes');
+                if (anotacoes.length === 0) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-sticky-note"></i><p>Nenhuma anotação</p></div>`;
+                    return;
+                }
+                let html = '';
+                anotacoes.forEach((n, idx) => {
+                    html += `
+                        <div class="card" style="border-left:4px solid #0b2b4a;">
+                            <div class="card-header">
+                                <span class="titulo">${n.titulo}</span>
+                            </div>
+                            <div class="card-desc">${n.conteudo}</div>
+                            ${n.fotos && n.fotos.length ? `<div class="foto-mini">${n.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                            <div class="card-meta"><i class="far fa-calendar-alt"></i> ${new Date(n.data).toLocaleDateString()}</div>
+                            <div class="btn-group">
+                                <button class="btn btn-whatsapp btn-sm whatsappAnotacao" data-idx="${idx}"><i class="fab fa-whatsapp"></i></button>
+                                <button class="btn btn-pdf btn-sm pdfAnotacao" data-idx="${idx}"><i class="fas fa-file-pdf"></i></button>
+                                <button class="btn btn-edit btn-sm editarAnotacao" data-idx="${idx}"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm removerAnotacao" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                adicionarEventosBotoes('Anotacao');
+            }
+
+            // --- DASHBOARD ---
+            function renderDashboard() {
+                document.getElementById('dashPonto').textContent = ponto.filter(p => p.data === hoje()).length;
+                document.getElementById('dashMateriais').textContent = materiais.filter(m => m.destino === 'supervisor' || m
+                    .destino === 'ambos').length;
+                document.getElementById('dashPendencias').textContent = pendencias.length;
+                document.getElementById('dashArquivos').textContent = arquivos.length;
+            }
+
+            // --- ATIVIDADES ---
+            function renderAtividades() {
+                const container = document.getElementById('dashAtividades');
+                const todas = [
+                    ...ponto.map(p => ({ tipo: 'Ponto', desc: `${p.nome} - ${p.entrada} às ${p.saida}`, data: p.data })),
+                    ...materiais.map(m => ({ tipo: 'Material', desc: `${m.nome} (${m.quantidade} ${m.unidade})`,
+                        data: m.data })),
+                    ...pendencias.map(p => ({ tipo: 'Pendência', desc: p.titulo, data: p.data })),
+                    ...arquivos.map(a => ({ tipo: 'Arquivo', desc: a.titulo, data: a.data })),
+                    ...anotacoes.map(n => ({ tipo: 'Anotação', desc: n.titulo, data: n.data }))
+                ];
+                todas.sort((a, b) => new Date(b.data) - new Date(a.data));
+                const recentes = todas.slice(0, 5);
+                if (recentes.length === 0) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-inbox"></i><p>Nenhuma atividade recente</p></div>`;
+                    return;
+                }
+                let html = '';
+                recentes.forEach(item => {
+                    const icones = { Ponto: 'fa-clock', Material: 'fa-box', Pendência: 'fa-flag', Arquivo: 'fa-archive',
+                        Anotação: 'fa-sticky-note' };
+                    html += `
+                        <div class="card" style="padding:10px 14px;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <i class="fas ${icones[item.tipo] || 'fa-circle'}" style="color:#0b2b4a;width:20px;"></i>
+                                <div style="flex:1;">
+                                    <div style="font-size:13px;font-weight:500;color:#0b2b4a;">${item.desc}</div>
+                                    <div style="font-size:10px;color:#7b8da3;">${item.tipo} • ${new Date(item.data).toLocaleDateString()}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            // ===================== BOTÕES WHATSAPP E PDF =====================
+            function adicionarEventosBotoes(tipo) {
+                // Remover eventos (evitar duplicação)
+                document.querySelectorAll(`.whatsapp${tipo}`).forEach(btn => {
+                    btn.onclick = function() {
+                        const idx = parseInt(this.dataset.idx);
+                        const item = getItem(tipo, idx);
+                        if (!item) return;
+                        const msg = gerarMensagemWhatsApp(tipo, item);
+                        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+                    };
+                });
+
+                document.querySelectorAll(`.pdf${tipo}`).forEach(btn => {
+                    btn.onclick = function() {
+                        const idx = parseInt(this.dataset.idx);
+                        const item = getItem(tipo, idx);
+                        if (!item) return;
+                        gerarPDF(tipo, item);
+                    };
+                });
+
+                // Remover e editar (já existentes)
+                document.querySelectorAll(`.remover${tipo}`).forEach(btn => {
+                    btn.onclick = function() {
+                        const idx = parseInt(this.dataset.idx);
+                        if (confirm('Remover este item?')) {
+                            removerItem(tipo, idx);
+                            render();
+                        }
+                    };
+                });
+
+                document.querySelectorAll(`.editar${tipo}`).forEach(btn => {
+                    btn.onclick = function() {
+                        const idx = parseInt(this.dataset.idx);
+                        const item = getItem(tipo, idx);
+                        if (!item) return;
+                        abrirEdicao(tipo, item);
+                    };
+                });
+            }
+
+            function getItem(tipo, idx) {
+                const map = { Material: materiais, Pendencia: pendencias, Arquivo: arquivos, Anotacao: anotacoes };
+                return map[tipo] ? map[tipo][idx] : null;
+            }
+
+            function removerItem(tipo, idx) {
+                const map = { Material: materiais, Pendencia: pendencias, Arquivo: arquivos, Anotacao: anotacoes };
+                if (map[tipo]) map[tipo].splice(idx, 1);
+            }
+
+            function gerarMensagemWhatsApp(tipo, item) {
+                const labels = {
+                    Material: '📦 *Material Levantado*',
+                    Pendencia: '🚩 *Pendência*',
+                    Arquivo: '📁 *Arquivo*',
+                    Anotacao: '📝 *Anotação*'
+                };
+                let msg = `🔧 *RS Manutenção*\n${labels[tipo] || '📋 Item'}\n\n`;
+                if (tipo === 'Material') {
+                    msg += `📌 *${item.nome}*\n📊 Quantidade: ${item.quantidade} ${item.unidade}\n⚡ Prioridade: ${item.prioridade || 'Média'}`;
+                    if (item.obs) msg += `\n📝 Obs: ${item.obs}`;
+                    if (item.fotos && item.fotos.length) msg += `\n📸 ${item.fotos.length} foto(s) anexadas`;
+                } else if (tipo === 'Pendencia') {
+                    msg += `📌 *${item.titulo}*\n📝 ${item.desc || '—'}\n🕒 Turno: ${item.turno || 'Diurno'}\n⚡ Prioridade: ${item.prioridade || 'Média'}`;
+                    if (item.responsavel) msg += `\n👤 Responsável: ${item.responsavel}`;
+                    if (item.fotos && item.fotos.length) msg += `\n📸 ${item.fotos.length} foto(s) anexadas`;
+                } else if (tipo === 'Arquivo') {
+                    msg += `📌 *${item.titulo}*\n📝 ${item.conteudo}`;
+                    if (item.fonte) msg += `\n📎 Fonte: ${item.fonte}`;
+                    if (item.fotos && item.fotos.length) msg += `\n📸 ${item.fotos.length} foto(s) anexadas`;
+                } else if (tipo === 'Anotacao') {
+                    msg += `📌 *${item.titulo}*\n📝 ${item.conteudo}`;
+                    if (item.fotos && item.fotos.length) msg += `\n📸 ${item.fotos.length} foto(s) anexadas`;
+                }
+                msg += `\n📅 ${new Date(item.data).toLocaleDateString()}`;
+                return msg;
+            }
+
+            // ===================== GERAR PDF =====================
+            function gerarPDF(tipo, item) {
+                const labels = {
+                    Material: 'Levantamento de Material',
+                    Pendencia: 'Pendência',
+                    Arquivo: 'Arquivo',
+                    Anotacao: 'Anotação'
+                };
+
+                let content = `
+                    <div class="pdf-preview">
+                        <h2>🔧 RS Manutenção - ${labels[tipo] || 'Documento'}</h2>
+                        <div style="margin-bottom:16px;color:#555;font-size:14px;">
+                            Gerado em: ${new Date().toLocaleString()}
+                        </div>
+                `;
+
+                if (tipo === 'Material') {
+                    content += `
+                        <div class="pdf-item"><strong>Material:</strong> ${item.nome}</div>
+                        <div class="pdf-item"><strong>Quantidade:</strong> ${item.quantidade} ${item.unidade}</div>
+                        <div class="pdf-item"><strong>Prioridade:</strong> ${item.prioridade || 'Média'}</div>
+                        ${item.obs ? `<div class="pdf-item"><strong>Observação:</strong> ${item.obs}</div>` : ''}
+                        ${item.fotos && item.fotos.length ? `<div class="pdf-fotos">${item.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                    `;
+                } else if (tipo === 'Pendencia') {
+                    content += `
+                        <div class="pdf-item"><strong>Título:</strong> ${item.titulo}</div>
+                        <div class="pdf-item"><strong>Descrição:</strong> ${item.desc || '—'}</div>
+                        <div class="pdf-item"><strong>Turno:</strong> ${item.turno || 'Diurno'}</div>
+                        <div class="pdf-item"><strong>Prioridade:</strong> ${item.prioridade || 'Média'}</div>
+                        ${item.responsavel ? `<div class="pdf-item"><strong>Responsável:</strong> ${item.responsavel}</div>` : ''}
+                        ${item.fotos && item.fotos.length ? `<div class="pdf-fotos">${item.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                    `;
+                } else if (tipo === 'Arquivo') {
+                    content += `
+                        <div class="pdf-item"><strong>Título:</strong> ${item.titulo}</div>
+                        <div class="pdf-item"><strong>Conteúdo:</strong> ${item.conteudo}</div>
+                        ${item.fonte ? `<div class="pdf-item"><strong>Fonte:</strong> ${item.fonte}</div>` : ''}
+                        ${item.fotos && item.fotos.length ? `<div class="pdf-fotos">${item.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                    `;
+                } else if (tipo === 'Anotacao') {
+                    content += `
+                        <div class="pdf-item"><strong>Título:</strong> ${item.titulo}</div>
+                        <div class="pdf-item"><strong>Conteúdo:</strong> ${item.conteudo}</div>
+                        ${item.fotos && item.fotos.length ? `<div class="pdf-fotos">${item.fotos.map(f => `<img src="${f}">`).join('')}</div>` : ''}
+                    `;
+                }
+
+                content += `
+                        <div style="margin-top:20px;border-top:1px solid #ddd;padding-top:12px;font-size:12px;color:#999;">
+                            Documento gerado pelo RS Manutenção Pro
+                        </div>
+                    </div>
+                `;
+
+                // Criar um elemento temporário para gerar o PDF
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = content;
+                tempDiv.style.position = 'fixed';
+                tempDiv.style.left = '-9999px';
+                tempDiv.style.top = '0';
+                tempDiv.style.width = '600px';
+                tempDiv.style.background = 'white';
+                tempDiv.style.padding = '20px';
+                document.body.appendChild(tempDiv);
+
+                const opt = {
+                    margin: [10, 10, 10, 10],
+                    filename: `${tipo}_${item.titulo || item.nome || 'documento'}_${new Date().toISOString().split('T')[0]}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(tempDiv).save().then(() => {
+                    document.body.removeChild(tempDiv);
+                }).catch(() => {
+                    document.body.removeChild(tempDiv);
+                    alert('Erro ao gerar PDF. Tente novamente.');
+                });
+            }
+
+            // ===================== ABRIR EDIÇÃO =====================
+            function abrirEdicao(tipo, item) {
+                if (tipo === 'Material') {
+                    document.getElementById('formMaterial').style.display = 'block';
+                    document.getElementById('matNome').value = item.nome;
+                    document.getElementById('matQuantidade').value = item.quantidade;
+                    document.getElementById('matUnidade').value = item.unidade || 'un';
+                    document.getElementById('matPrioridade').value = item.prioridade || 'media';
+                    document.getElementById('matObs').value = item.obs || '';
+                    document.getElementById('matDestino').value = item.destino || 'supervisor';
+                    document.getElementById('editMaterialId').value = item.id;
+                    fotosMaterial = item.fotos ? [...item.fotos] : [];
+                    renderFotosPreview('fotoPreviewMaterial', fotosMaterial);
+                    document.getElementById('btnNovoMaterial').style.display = 'none';
+                } else if (tipo === 'Pendencia') {
+                    document.getElementById('formPendencia').style.display = 'block';
+                    document.getElementById('pendTitulo').value = item.titulo;
+                    document.getElementById('pendDesc').value = item.desc || '';
+                    document.getElementById('pendTurno').value = item.turno || 'diurno';
+                    document.getElementById('pendPrioridade').value = item.prioridade || 'media';
+                    document.getElementById('pendResponsavel').value = item.responsavel || '';
+                    document.getElementById('editPendenciaId').value = item.id;
+                    fotosPendencia = item.fotos ? [...item.fotos] : [];
+                    renderFotosPreview('fotoPreviewPendencia', fotosPendencia);
+                    document.getElementById('btnNovaPendencia').style.display = 'none';
+                } else if (tipo === 'Arquivo') {
+                    document.getElementById('formArquivo').style.display = 'block';
+                    document.getElementById('arqTitulo').value = item.titulo;
+                    document.getElementById('arqConteudo').value = item.conteudo;
+                    document.getElementById('arqFonte').value = item.fonte || '';
+                    document.getElementById('editArquivoId').value = item.id;
+                    fotosArquivo = item.fotos ? [...item.fotos] : [];
+                    renderFotosPreview('fotoPreviewArquivo', fotosArquivo);
+                    document.getElementById('btnNovoArquivo').style.display = 'none';
+                } else if (tipo === 'Anotacao') {
+                    document.getElementById('formAnotacao').style.display = 'block';
+                    document.getElementById('anoTitulo').value = item.titulo;
+                    document.getElementById('anoConteudo').value = item.conteudo;
+                    document.getElementById('editAnotacaoId').value = item.id;
+                    fotosAnotacao = item.fotos ? [...item.fotos] : [];
+                    renderFotosPreview('fotoPreviewAnotacao', fotosAnotacao);
+                    document.getElementById('btnNovaAnotacao').style.display = 'none';
+                }
+            }
+
+            // ===================== SALVAR FUNÇÕES =====================
+            function salvarPonto() {
+                const nome = document.getElementById('pontoNome').value.trim();
+                const data = document.getElementById('pontoData').value;
+                const entrada = document.getElementById('pontoEntrada').value;
+                const saida = document.getElementById('pontoSaida').value;
+                const obs = document.getElementById('pontoObs').value.trim();
+                const editId = document.getElementById('editPontoId').value;
+                if (!nome) { alert('Informe o nome.'); return; }
+                if (!entrada || !saida) { alert('Informe entrada e saída.'); return; }
+                const dados = { nome, data: data || hoje(), entrada, saida, obs };
+                if (editId) {
+                    const idx = ponto.findIndex(p => p.id === editId);
+                    if (idx !== -1) ponto[idx] = { ...ponto[idx], ...dados };
+                } else { dados.id = gerarId();
+                    ponto.push(dados); }
+                document.getElementById('formPonto').style.display = 'none';
+                document.getElementById('editPontoId').value = '';
+                document.getElementById('btnNovoPonto').style.display = 'block';
+                render();
+            }
+
+            function salvarMaterial() {
+                const nome = document.getElementById('matNome').value.trim();
+                const quantidade = parseInt(document.getElementById('matQuantidade').value);
+                const unidade = document.getElementById('matUnidade').value;
+                const prioridade = document.getElementById('matPrioridade').value;
+                const obs = document.getElementById('matObs').value.trim();
+                const destino = document.getElementById('matDestino').value;
+                const editId = document.getElementById('editMaterialId').value;
+                if (!nome) { alert('Informe o material.'); return; }
+                if (!quantidade || quantidade <= 0) { alert('Informe a quantidade.'); return; }
+                const dados = { nome, quantidade, unidade, prioridade, obs, destino, status: 'pendente',
+                    fotos: [...fotosMaterial], data: new Date().toISOString() };
+                if (editId) {
+                    const idx = materiais.findIndex(m => m.id === editId);
+                    if (idx !== -1) materiais[idx] = { ...materiais[idx], ...dados };
+                } else { dados.id = gerarId();
+                    materiais.push(dados); }
+                fotosMaterial = [];
+                document.getElementById('formMaterial').style.display = 'none';
+                document.getElementById('editMaterialId').value = '';
+                document.getElementById('btnNovoMaterial').style.display = 'block';
+                render();
+            }
+
+            function salvarPendencia() {
+                const titulo = document.getElementById('pendTitulo').value.trim();
+                const desc = document.getElementById('pendDesc').value.trim();
+                const turno = document.getElementById('pendTurno').value;
+                const prioridade = document.getElementById('pendPrioridade').value;
+                const responsavel = document.getElementById('pendResponsavel').value.trim();
+                const editId = document.getElementById('editPendenciaId').value;
+                if (!titulo) { alert('Informe o título.'); return; }
+                const dados = { titulo, desc: desc || '—', turno, prioridade, responsavel: responsavel || '—',
+                    status: 'pendente', fotos: [...fotosPendencia], data: new Date().toISOString() };
+                if (editId) {
+                    const idx = pendencias.findIndex(p => p.id === editId);
+                    if (idx !== -1) pendencias[idx] = { ...pendencias[idx], ...dados };
+                } else { dados.id = gerarId();
+                    pendencias.push(dados); }
+                fotosPendencia = [];
+                document.getElementById('formPendencia').style.display = 'none';
+                document.getElementById('editPendenciaId').value = '';
+                document.getElementById('btnNovaPendencia').style.display = 'block';
+                render();
+            }
+
+            function salvarArquivo() {
+                const titulo = document.getElementById('arqTitulo').value.trim();
+                const conteudo = document.getElementById('arqConteudo').value.trim();
+                const fonte = document.getElementById('arqFonte').value.trim();
+                const editId = document.getElementById('editArquivoId').value;
+                if (!titulo) { alert('Informe o título.'); return; }
+                if (!conteudo) { alert('Informe o conteúdo.'); return; }
+                const dados = { titulo, conteudo, fonte: fonte || '—', fotos: [...fotosArquivo],
+                    data: new Date().toISOString() };
+                if (editId) {
+                    const idx = arquivos.findIndex(a => a.id === editId);
+                    if (idx !== -1) arquivos[idx] = { ...arquivos[idx], ...dados };
+                } else { dados.id = gerarId();
+                    arquivos.push(dados); }
+                fotosArquivo = [];
+                document.getElementById('formArquivo').style.display = 'none';
+                document.getElementById('editArquivoId').value = '';
+                document.getElementById('btnNovoArquivo').style.display = 'block';
+                render();
+            }
+
+            function salvarAnotacao() {
+                const titulo = document.getElementById('anoTitulo').value.trim();
+                const conteudo = document.getElementById('anoConteudo').value.trim();
+                const editId = document.getElementById('editAnotacaoId').value;
+                if (!titulo) { alert('Informe o título.'); return; }
+                if (!conteudo) { alert('Informe o conteúdo.'); return; }
+                const dados = { titulo, conteudo, fotos: [...fotosAnotacao], data: new Date().toISOString() };
+                if (editId) {
+                    const idx = anotacoes.findIndex(a => a.id === editId);
+                    if (idx !== -1) anotacoes[idx] = { ...anotacoes[idx], ...dados };
+                } else { dados.id = gerarId();
+                    anotacoes.push(dados); }
+                fotosAnotacao = [];
+                document.getElementById('formAnotacao').style.display = 'none';
+                document.getElementById('editAnotacaoId').value = '';
+                document.getElementById('btnNovaAnotacao').style.display = 'block';
+                render();
+            }
+
+            // ===================== EVENTOS =====================
+            document.addEventListener('DOMContentLoaded', function() {
+                // Navegação
+                const navButtons = document.querySelectorAll('.bottom-nav button');
+                const pages = document.querySelectorAll('.page');
+                navButtons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        navButtons.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        pages.forEach(p => p.classList.remove('active'));
+                        document.getElementById(this.dataset.page).classList.add('active');
+                    });
+                });
+
+                // Clima
+                document.getElementById('climaBtn').addEventListener('click', function() {
+                    atualizarClima();
+                    alert('🌤️ Previsão atualizada!\n' + document.getElementById('dashClimaDesc').textContent);
+                });
+
+                // ===== SETUP UPLOAD FOTOS =====
+                setupFotoUpload('uploadMaterial', 'fotoInputMaterial', 'fotoPreviewMaterial', fotosMaterial);
+                setupFotoUpload('uploadPendencia', 'fotoInputPendencia', 'fotoPreviewPendencia', fotosPendencia);
+                setupFotoUpload('uploadArquivo', 'fotoInputArquivo', 'fotoPreviewArquivo', fotosArquivo);
+                setupFotoUpload('uploadAnotacao', 'fotoInputAnotacao', 'fotoPreviewAnotacao', fotosAnotacao);
+
+                // ===== PONTO =====
+                document.getElementById('btnNovoPonto').addEventListener('click', function() {
+                    document.getElementById('formPonto').style.display = 'block';
+                    document.getElementById('editPontoId').value = '';
+                    document.getElementById('pontoNome').value = '';
+                    document.getElementById('pontoData').value = hoje();
+                    document.getElementById('pontoEntrada').value = '';
+                    document.getElementById('pontoSaida').value = '';
+                    document.getElementById('pontoObs').value = '';
+                    this.style.display = 'none';
+                });
+                document.getElementById('cancelarPonto').addEventListener('click', function() {
+                    document.getElementById('formPonto').style.display = 'none';
+                    document.getElementById('editPontoId').value = '';
+                    document.getElementById('btnNovoPonto').style.display = 'block';
+                });
+                document.getElementById('salvarPonto').addEventListener('click', salvarPonto);
+
+                // ===== MATERIAIS =====
+                document.getElementById('btnNovoMaterial').addEventListener('click', function() {
+                    document.getElementById('formMaterial').style.display = 'block';
+                    document.getElementById('editMaterialId').value = '';
+                    document.getElementById('matNome').value = '';
+                    document.getElementById('matQuantidade').value = '';
+                    document.getElementById('matObs').value = '';
+                    document.getElementById('matDestino').value = 'supervisor';
+                    fotosMaterial = [];
+                    renderFotosPreview('fotoPreviewMaterial', fotosMaterial);
+                    this.style.display = 'none';
+                });
+                document.getElementById('cancelarMaterial').addEventListener('click', function() {
+                    document.getElementById('formMaterial').style.display = 'none';
+                    document.getElementById('editMaterialId').value = '';
+                    document.getElementById('btnNovoMaterial').style.display = 'block';
+                    fotosMaterial = [];
+                    renderFotosPreview('fotoPreviewMaterial', fotosMaterial);
+                });
+                document.getElementById('salvarMaterial').addEventListener('click', salvarMaterial);
+
+                document.getElementById('tabLevantamento').addEventListener('click', function() {
+                    document.getElementById('subLevantamento').style.display = 'block';
+                    document.getElementById('subEstoque').style.display = 'none';
+                    this.className = 'btn btn-primary';
+                    document.getElementById('tabEstoque').className = 'btn btn-outline';
+                });
+                document.getElementById('tabEstoque').addEventListener('click', function() {
+                    document.getElementById('subLevantamento').style.display = 'none';
+                    document.getElementById('subEstoque').style.display = 'block';
+                    this.className = 'btn btn-primary';
+                    document.getElementById('tabLevantamento').className = 'btn btn-outline';
+                    renderEstoque();
+                });
+
+                // ===== PENDÊNCIAS =====
+                document.getElementById('btnNovaPendencia').addEventListener('click', function() {
+                    document.getElementById('formPendencia').style.display = 'block';
+                    document.getElementById('editPendenciaId').value = '';
+                    document.getElementById('pendTitulo').value = '';
+                    document.getElementById('pendDesc').value = '';
+                    document.getElementById('pendTurno').value = 'diurno';
+                    document.getElementById('pendPrioridade').value = 'media';
+                    document.getElementById('pendResponsavel').value = '';
+                    fotosPendencia = [];
+                    renderFotosPreview('fotoPreviewPendencia', fotosPendencia);
+                    this.style.display = 'none';
+                });
+                document.getElementById('cancelarPendencia').addEventListener('click', function() {
+                    document.getElementById('formPendencia').style.display = 'none';
+                    document.getElementById('editPendenciaId').value = '';
+                    document.getElementById('btnNovaPendencia').style.display = 'block';
+                    fotosPendencia = [];
+                    renderFotosPreview('fotoPreviewPendencia', fotosPendencia);
+                });
+                document.getElementById('salvarPendencia').addEventListener('click', salvarPendencia);
+
+                // Filtros
+                document.getElementById('filtroPendTodos').addEventListener('click', function() {
+                    filtroPendencia = 'todos';
+                    [document.getElementById('filtroPendDiurno'), document.getElementById('filtroPendNoturno'),
+                        this
+                    ].forEach(b => b.className = 'btn btn-outline');
+                    this.className = 'btn btn-primary';
+                    renderPendencias();
+                });
+                document.getElementById('filtroPendDiurno').addEventListener('click', function() {
+                    filtroPendencia = 'diurno';
+                    [document.getElementById('filtroPendTodos'), document.getElementById('filtroPendNoturno'),
+                        this
+                    ].forEach(b => b.className = 'btn btn-outline');
+                    this.className = 'btn btn-primary';
+                    renderPendencias();
+                });
+                document.getElementById('filtroPendNoturno').addEventListener('click', function() {
+                    filtroPendencia = 'noturno';
+                    [document.getElementById('filtroPendTodos'), document.getElementById('filtroPendDiurno'),
+                        this
+                    ].forEach(b => b.className = 'btn btn-outline');
+                    this.className = 'btn btn-primary';
+                    renderPendencias();
+                });
+
+                // ===== ARQUIVOS =====
+                document.getElementById('btnNovoArquivo').addEventListener('click', function() {
+                    document.getElementById('formArquivo').style.display = 'block';
+                    document.getElementById('editArquivoId').value = '';
+                    document.getElementById('arqTitulo').value = '';
+                    document.getElementById('arqConteudo').value = '';
+                    document.getElementById('arqFonte').value = '';
+                    fotosArquivo = [];
+                    renderFotosPreview('fotoPreviewArquivo', fotosArquivo);
+                    this.style.display = 'none';
+                });
+                document.getElementById('cancelarArquivo').addEventListener('click', function() {
+                    document.getElementById('formArquivo').style.display = 'none';
+                    document.getElementById('editArquivoId').value = '';
+                    document.getElementById('btnNovoArquivo').style.display = 'block';
+                    fotosArquivo = [];
+                    renderFotosPreview('fotoPreviewArquivo', fotosArquivo);
+                });
+                document.getElementById('salvarArquivo').addEventListener('click', salvarArquivo);
+
+                // ===== ANOTAÇÕES =====
+                document.getElementById('btnNovaAnotacao').addEventListener('click', function() {
+                    document.getElementById('formAnotacao').style.display = 'block';
+                    document.getElementById('editAnotacaoId').value = '';
+                    document.getElementById('anoTitulo').value = '';
+                    document.getElementById('anoConteudo').value = '';
+                    fotosAnotacao = [];
+                    renderFotosPreview('fotoPreviewAnotacao', fotosAnotacao);
+                    this.style.display = 'none';
+                });
+                document.getElementById('cancelarAnotacao').addEventListener('click', function() {
+                    document.getElementById('formAnotacao').style.display = 'none';
+                    document.getElementById('editAnotacaoId').value = '';
+                    document.getElementById('btnNovaAnotacao').style.display = 'block';
+                    fotosAnotacao = [];
+                    renderFotosPreview('fotoPreviewAnotacao', fotosAnotacao);
+                });
+                document.getElementById('salvarAnotacao').addEventListener('click', salvarAnotacao);
+
+                // ===== WHATSAPP FLUTUANTE =====
+                document.getElementById('whatsappFloat').addEventListener('click', function() {
+                    window.open('https://api.whatsapp.com/send?phone=5511999999999&text=Olá%20RS%20Manutenção!',
+                        '_blank');
+                });
+
+                // Inicializar
+                atualizarClima();
+                render();
+                setInterval(atualizarClima, 300000);
+            });
+        })();
+    </script>
+</body>
+</html>
